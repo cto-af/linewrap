@@ -1,8 +1,10 @@
 auditConfig:
   ignoreGhsas:
-    - GHSA-gcqx-w48m-w2h4
+    - GHSA-c859-jr93-m5j4
     - GHSA-g3hv-75wg-m249
 minimumReleaseAgeExclude:
-    - '@cto.af/string-width@6.0.1'
+    - '@cto.af/string-width@6.0.2'
 overrides:
-  glob: 14.0.6
+  "typedoc@0.28.20>minimatch": ~10.2.6
+  glob: ~15.0.0
+  minimatch: ~11.0.10

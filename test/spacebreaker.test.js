@@ -13,7 +13,8 @@ function points(str) {
 function assertBreaks(str, expected, opts) {
   const r = new SpaceBreaker(opts);
   const actual = [...r.breaks(str)].map(b => [
-    b.position, Boolean(b.props?.space),
+    b.position,
+    Boolean(b.props?.space),
   ]);
   assert.deepEqual(
     actual,
