@@ -28,6 +28,12 @@
     "cluster"
   ],
   "author": "Joe Hildebrand <joe-github@cursive.net>",
+  "contributors": [
+    {
+      "name": "Roronoa-Donald",
+      "url": "https://github.com/Roronoa-Donald"
+    }
+  ],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/cto-af/linewrap.git"
