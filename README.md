@@ -45,6 +45,21 @@ return a string generator, where each line is NOT ended with a newline.  The
 with your configured newline string.</dd>
 </dl>
 
+### Hangul example
+
+The decomposed Hangul syllable 각 has three Jamo code points in a single
+grapheme cluster that occupies two display cells. With a width of four, two
+such clusters fit on the first line and the third wraps onto the next line.
+
+```js
+import {LineWrap} from '@cto.af/linewrap'
+const syllable = '\u1100\u1161\u11a8' // 각
+const w = new LineWrap({ width: 4, locale: 'ko' })
+console.log(w.wrap(syllable.repeat(3)))
+// 각각
+// 각
+```
+
 ### Options
 
 Options may be passed into the constructor in an object:
