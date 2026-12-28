@@ -20,7 +20,9 @@ test('untrimmed wrapping uses stock Unicode soft break opportunities', () => {
   assert.equal(lw.wrap('https://a.co b'), 'https://\na.co \nb');
   assert.equal(lw.wrap('one\nsix'), 'one \nsix');
   assert.equal(new LineWrap({
-    width: 4, trim: false, newlineReplacement: '',
+    width: 4,
+    trim: false,
+    newlineReplacement: '',
   }).wrap('ab\ncd'), 'abcd');
 });
 
@@ -56,7 +58,7 @@ test('untrimmed preserved mandatory breaks split logical lines', () => {
   assert.deepEqual([...wide.lines('a  \r\n\r\nb \n')], ['a  ', '', 'b ', '']);
   assert.equal(wide.wrap('a  \r\n\r\nb \n'), 'a  ||b |');
   for (const sep of ['\r', '\n', '\v', '\f', '\x85', '\u2028', '\u2029']) {
-    assert.equal(wide.wrap('a' + sep + 'b'), 'a|b');
+    assert.equal(wide.wrap(`a${sep}b`), 'a|b');
   }
 });
 
@@ -66,7 +68,9 @@ test('default and explicit trim=true retain the existing behavior', () => {
     assert.equal(lw.wrap('ab  cd '), 'ab\ncd');
     assert.equal(lw.wrap('https://example.com'), 'https://example.com');
     assert.equal(new LineWrap({
-      width: 4, overflow: LineWrap.OVERFLOW_CLIP, ...opts,
+      width: 4,
+      overflow: LineWrap.OVERFLOW_CLIP,
+      ...opts,
     }).wrap('abcd'), 'abc…');
   }
 });
