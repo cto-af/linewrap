@@ -145,6 +145,18 @@ three options:
   </ul>
 </dd>
 
+<dt><code>trim: boolean = true</code></dt>
+<dd>With <code>trim: false</code>, choose Unicode break opportunities at
+grapheme boundaries (and mandatory breaks) on the newline-normalized text,
+without treating URLs specially. Keep
+leading and trailing spaces, including spaces at a wrap boundary. These
+spaces count toward the display width. If hard breaks are retained (for
+example, with <code>isNewline: null</code>), <code>lines()</code> and
+<code>parts()</code> split at them, and <code>wrap()</code> uses the configured
+<code>newline</code> separator, not the original delimiter. Explicit clip and
+anywhere overflow policies still apply. This option does not change
+<code>unwrap()</code>.</dd>
+
 <dt><code>verbose : boolean = false</code></dt>
 <dd>Enable output on stdout for deep diagnostic information.  Only useful for
 debugging.</dd>
