@@ -135,6 +135,25 @@ test('line wrapping', async () => {
     assert.equal(lw.isCJK, false);
   });
 
+  await test('wraps decomposed Hangul by display cells', () => {
+    const syllable = '\u1100\u1161\u11a8'; // 각 as three Jamo code points
+    const text = syllable.repeat(3);
+    const lw = new LineWrap({width: 4, locale: 'ko'});
+    assert.deepEqual([...lw.parts(text)], [
+      {
+        str: syllable.repeat(2),
+        length: 4,
+        last: false,
+      },
+      {
+        str: syllable,
+        length: 2,
+        last: true,
+      },
+    ]);
+    assert.equal(lw.wrap(text), `${syllable.repeat(2)}\n${syllable}`);
+  });
+
   await test('handles includeANSI option', () => {
     const lw = new LineWrap({
       width: 4,
